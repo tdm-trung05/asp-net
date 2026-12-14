@@ -8,28 +8,14 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Cai dat .NET 8
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore
-        run: dotnet restore Baithi.csproj
-
       - name: Build
-        run: dotnet build Baithi.csproj -c Release --no-restore
+        run: dotnet build Baithi.csproj -c Release
 
-      - name: Publish
-        run: dotnet publish Baithi.csproj -c Release -o ./publish --no-build
-
-      - name: Deploy len hosting qua FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./publish/
-          server-dir: ${{ secrets.FTP_ASPNET_DIR }}
+      - name: Deploy sang Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
